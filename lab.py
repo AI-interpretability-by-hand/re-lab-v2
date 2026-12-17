@@ -4,10 +4,6 @@ import json
 import numpy as np
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def v2():
     """Patch one value under three KV sharing patterns and move a rotary key."""
     R = np.array([[0., -1.], [1., 0.]])
@@ -21,8 +17,7 @@ def v2():
         return a / a.sum(1, keepdims=True)
 
     def patch(a, n_kv):
-        # TODO group · See README.md for the exercise.
-        group = todo("group")
+        group = np.arange(4) // (4 // n_kv)
         dv = np.zeros((n_kv, 2, 2))
         dv[0, 1, 0] = 4.
         return np.einsum("ht,htd->hd", a, dv[group])[:, 0]
